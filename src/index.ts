@@ -142,7 +142,7 @@ export const SERVICE_ACCESS_WAITLISTED_MESSAGE
 type AuthMiddlewareFn<T extends object = object> = (
   req: Request,
   next: (ctx?: T) => Promise<Response>,
-) => Promise<Response>
+) => Response | Promise<Response>
 
 /**
  * 未开通时返回 403，放行时返回 null
@@ -202,11 +202,20 @@ export interface AuthClientConfig {
 
 /** 从环境变量获取配置值 */
 function getEnvConfig() {
+  const read = (name: string) => {
+    try {
+      return globalThis.process?.env?.[name]
+    } catch {
+      // Deno may grant access only to selected variables.
+      return undefined
+    }
+  }
+  const timeout = read('AUTH_API_TIMEOUT')
   return {
-    baseUrl: process.env.AUTH_API_BASE_URL,
-    apiKeyId: process.env.AUTH_SERVICE_API_KEY_ID,
-    apiKeySecret: process.env.AUTH_SERVICE_API_KEY_SECRET,
-    timeout: process.env.AUTH_API_TIMEOUT ? Number(process.env.AUTH_API_TIMEOUT) : undefined,
+    baseUrl: read('AUTH_API_BASE_URL'),
+    apiKeyId: read('AUTH_SERVICE_API_KEY_ID'),
+    apiKeySecret: read('AUTH_SERVICE_API_KEY_SECRET'),
+    timeout: timeout ? Number(timeout) : undefined,
   }
 }
 

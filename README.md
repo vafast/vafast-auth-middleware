@@ -197,3 +197,7 @@ export const routes = defineRoutes([
 ## License
 
 MIT
+
+## 边缘运行时配置
+
+当运行时没有 process 或无权读取环境变量时，请显式向 `createAuthClient` 传入 baseUrl 和所需凭据。Node 和 Bun 仍可沿用原有的环境变量配置。
