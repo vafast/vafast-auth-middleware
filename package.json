@@ -1,6 +1,6 @@
 {
   "name": "@vafast/auth-middleware",
-  "version": "0.5.1",
+  "version": "0.5.3",
   "description": "Authentication middleware for Vafast - JWT/API Key identity plus per-app invite access gate",
   "type": "module",
   "main": "./dist/index.mjs",
@@ -24,7 +24,9 @@
   "scripts": {
     "build": "tsdown",
     "test": "npx vitest run",
-    "release": "npm run build && npm run test && npx bumpp && npm publish --access=public"
+    "release": "node .github/release.mjs tag",
+    "test:bun": "bun --bun vitest run",
+    "type-check": "tsc --noEmit"
   },
   "license": "MIT",
   "files": [
@@ -38,7 +40,11 @@
     "@types/node": "^22.15.30",
     "tsdown": "^0.19.0-beta.4",
     "typescript": "^5.4.5",
-    "vafast": "file:../vafast",
+    "vafast": "0.9.0",
     "vitest": "^4.0.17"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vafast/vafast-auth-middleware.git"
   }
 }
